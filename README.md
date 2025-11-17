@@ -44,6 +44,58 @@ pip install -r requirements.txt
 
 3. Provide data by placing CSVs in `data/raw/`. If files are missing, notebooks will automatically generate a synthetic dataset for prototyping.
 
+## Run the Streamlit App (Dashboard)
+
+Quickest way (macOS, zsh):
+
+```zsh
+# From repo root
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m streamlit run streamlit_app.py --server.port=8501
+```
+
+Then open: http://localhost:8501
+
+If a virtualenv already exists, you can also run:
+
+```zsh
+./.venv/bin/python -m streamlit run streamlit_app.py --server.port=8501
+```
+
+Notes
+
+- The app reads processed CSVs from `data/processed/`. This repo already includes example processed outputs so you can demo immediately.
+- If you replace the raw CSVs in `data/raw/`, re-run the notebooks to regenerate processed outputs.
+
+### Interview Quick Commands (60-second demo)
+
+```zsh
+# 1) Activate env (if needed)
+source .venv/bin/activate 2>/dev/null || python3 -m venv .venv && source .venv/bin/activate
+
+# 2) Install deps (first run or when changed)
+pip install -r requirements.txt
+
+# 3) Launch the dashboard
+python -m streamlit run streamlit_app.py --server.port=8501
+```
+
+Talking points while it boots:
+
+- “This launches a Streamlit dashboard that reads `data/processed/`.”
+- “Left/top filters control store and category; KPIs and timeseries update live.”
+- “Top SKUs table ranks by revenue; EOQ/ROP table shows replenishment metrics if present.”
+
+### Troubleshooting
+
+- `zsh: command not found: streamlit`: ensure the venv is active, or run via Python module: `python -m streamlit run streamlit_app.py`.
+- Prophet install issues: the notebooks and code gracefully fallback to SARIMAX if Prophet isn't available.
+- Port in use: change the port, e.g. `--server.port=8502`.
+- Better file watching on macOS: `xcode-select --install` then `pip install watchdog`.
+
 ## How to Run
 
 Open the notebooks in order:
